@@ -1,0 +1,13 @@
+#!/system/bin/sh
+# files [FOLDER]: open the desk's Files app in FOLDER (default: here).
+p="${1:-.}"
+case "$p" in
+  /*) ;;
+  *) p="$PWD/$p" ;;
+esac
+if [ ! -d "$p" ]; then
+  echo "There is no folder called $1"
+  exit 1
+fi
+p=$(cd "$p" && pwd)
+printf '\033]7777;files;%s\007' "$p"

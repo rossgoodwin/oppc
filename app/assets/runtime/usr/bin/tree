@@ -1,0 +1,3 @@
+#!/system/bin/sh
+# tree [FOLDER]: draw the folders and files under FOLDER.
+exec python3 "$PREFIX/lib/oppc/tools/tree.py" "$@"

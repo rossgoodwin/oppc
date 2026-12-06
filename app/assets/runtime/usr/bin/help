@@ -1,0 +1,73 @@
+#!/system/bin/sh
+# help: a short guide to the shell. "help TOPIC" for more on one thing.
+B=$(printf '\033[1m'); D=$(printf '\033[38;5;245m'); Y=$(printf '\033[38;5;179m'); R=$(printf '\033[0m')
+
+case "$1" in
+  "")
+    cat <<EOF
+${B}This is a shell.${R} You type a command, press Enter, and the computer does it.
+
+${Y}Moving around${R}
+  pwd             show which folder you are in
+  ls              list what is in this folder
+  cd NAME         go into a folder         ${D}cd ..   goes back out${R}
+  cd              go home
+
+${Y}Making and changing things${R}
+  mkdir NAME      make a new folder
+  edit NAME.py    open a file in the code editor (makes it if needed)
+  cp A B          copy A to B              ${D}mv A B   moves or renames${R}
+  rm NAME         delete a file            ${D}careful: no undo here${R}
+  cat NAME        print a file
+
+${Y}Python${R}
+  python3         talk to Python directly  ${D}exit() to leave${R}
+  run NAME.py     run a program
+
+${Y}The desk${R}
+  files           open the Files app here
+  learn           open the lessons
+  about           what is this computer?
+  tree            draw the folders under this one
+
+${D}Ctrl+C stops a program. Up arrow brings back the last command.
+Tab finishes a file name for you. More: help files, help python, help keys${R}
+EOF
+    ;;
+  files)
+    cat <<EOF
+${B}Files and folders${R}
+Everything on this computer is a file. Folders hold files and other folders.
+Your home folder (${Y}~${R}) is yours. Everything you make lives there.
+
+A path says where something is:  ${Y}~/projects/game.py${R}
+means: home folder, then the projects folder, then the file game.py.
+${D}..${R} means "the folder above this one", and ${D}.${R} means "this folder".
+EOF
+    ;;
+  python)
+    cat <<EOF
+${B}Python${R}
+Python is a language for telling the computer what to do.
+  ${Y}python3${R}           opens the Python prompt (>>>). Try 2 + 2.
+  ${Y}run game.py${R}       runs the program in game.py.
+  ${Y}edit game.py${R}      opens it in the code editor.
+When something goes wrong, Python prints an error. This computer adds a
+plain explanation underneath it. Read the last lines first.
+EOF
+    ;;
+  keys)
+    cat <<EOF
+${B}Keys${R}
+  Up / Down       go through commands you typed before
+  Tab             finish a name     ${D}press twice to see choices${R}
+  Ctrl+C          stop what is running
+  Ctrl+L          clear the screen
+  Ctrl+A / Ctrl+E jump to the start / end of the line
+  F1-F6           switch desk apps  ${D}(or Alt+1 to Alt+6)${R}
+EOF
+    ;;
+  *)
+    echo "No help topic called \"$1\". Try: help, help files, help python, help keys"
+    ;;
+esac

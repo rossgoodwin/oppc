@@ -1,0 +1,23 @@
+#!/system/bin/sh
+# edit FILE: open FILE in the desk's code editor. Makes the file if needed.
+if [ -z "$1" ]; then
+  echo "Usage: edit FILE        for example: edit hello.py"
+  exit 1
+fi
+case "$1" in
+  /*) p="$1" ;;
+  *) p="$PWD/$1" ;;
+esac
+if [ -d "$p" ]; then
+  echo "$1 is a folder. Try: files $1"
+  exit 1
+fi
+if [ ! -e "$p" ]; then
+  dir=$(dirname "$p")
+  if [ ! -d "$dir" ]; then
+    echo "There is no folder called $dir yet. Make it first with: mkdir $(dirname "$1")"
+    exit 1
+  fi
+  : > "$p" || exit 1
+fi
+printf '\033]7777;edit;%s\007' "$p"

@@ -1,0 +1,3 @@
+#!/system/bin/sh
+# learn: open the lessons.
+printf '\033]7777;learn;%s\007' "$1"

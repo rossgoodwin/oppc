@@ -1,0 +1,29 @@
+#!/system/bin/sh
+# run FILE [ARGS...]: run a Python program (or a shell script ending in .sh).
+if [ -z "$1" ]; then
+  echo "Usage: run FILE        for example: run hello.py"
+  exit 1
+fi
+if [ ! -f "$1" ]; then
+  echo "There is no file called $1 here. Type ls to see what is here."
+  exit 1
+fi
+G=$(printf '\033[38;5;245m'); OK=$(printf '\033[38;5;114m'); BAD=$(printf '\033[38;5;203m'); R=$(printf '\033[0m')
+file="$1"
+shift
+cd "$(dirname "$file")" || exit 1
+name=$(basename "$file")
+printf '%s-- running %s --%s\n' "$G" "$name" "$R"
+case "$name" in
+  *.sh) sh "$name" "$@" ;;
+  *) python3 "$name" "$@" ;;
+esac
+code=$?
+if [ $code -eq 0 ]; then
+  printf '\n%s-- %s finished --%s\n' "$OK" "$name" "$R"
+elif [ $code -eq 130 ]; then
+  printf '\n%s-- stopped with Ctrl+C --%s\n' "$G" "$R"
+else
+  printf '\n%s-- %s stopped because of an error --%s\n' "$BAD" "$name" "$R"
+fi
+exit $code

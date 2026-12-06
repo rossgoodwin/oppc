@@ -1,0 +1,15 @@
+# build output
+/build/
+/dist/
+/.native-build/
+/.keys/
+
+# native binaries (rebuild with native/build-native.sh)
+/app/jniLibs/
+/app/assets/runtime/python313.zip
+
+# ui libraries (rebuild with: cd ui-src && npm install && npm run build)
+/ui-src/node_modules/
+
+__pycache__/
+*.pyc

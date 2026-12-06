@@ -1,0 +1,41 @@
+# OPPC shell start-up. Runs every time a new shell opens.
+# This file gets rebuilt when the app updates. To change your own shell,
+# put commands in ~/.shellrc instead; that file is yours and is never replaced.
+
+set -o emacs 2>/dev/null          # arrow keys, Ctrl+A / Ctrl+E line editing
+HISTFILE="$HOME/.shell_history"
+HISTSIZE=1000
+export PAGER=cat EDITOR=edit
+
+alias ls='ls --color=auto'
+alias ll='ls -l --color=auto'
+alias la='ls -a --color=auto'
+alias ..='cd ..'
+alias py=python3
+alias cls=clear
+
+# Short folder name for the prompt: ~ means your home folder.
+_oppc_where() {
+  case "$PWD" in
+    "$HOME") print -n "~" ;;
+    "$HOME"/*) print -n "~${PWD#$HOME}" ;;
+    *) print -n "$PWD" ;;
+  esac
+}
+
+# The \001 characters tell the shell which parts of the prompt are invisible
+# color codes, so line editing knows how wide the prompt really is.
+_D=$'\001'
+_E=$'\033'
+PS1="${_D}"$'\r'"${_D}${_E}[38;5;179m${_D}${OPPC_USER:-you}${_D}${_E}[0m${_D} ${_D}${_E}[38;5;110m${_D}\$(_oppc_where)${_D}${_E}[0m${_D} \$ "
+
+# Tell the desk which folder we are in (lets Files follow the shell).
+cd() {
+  builtin cd "$@" && printf '\033]7777;cwd;%s\007' "$PWD"
+}
+
+[ -f "$HOME/.shellrc" ] && . "$HOME/.shellrc"
+
+if [ -z "$OPPC_QUIET" ]; then
+  print "${_E}[38;5;245mType ${_E}[0mhelp${_E}[38;5;245m to see what you can do here.${_E}[0m"
+fi

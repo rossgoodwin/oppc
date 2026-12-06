@@ -1,0 +1,3 @@
+#!/system/bin/sh
+# about: what is this computer?
+exec python3 "$PREFIX/lib/oppc/tools/about.py" "$@"
