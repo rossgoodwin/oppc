@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OPPC: One Phone Per Child</title>
+<meta name="description" content="OPPC Desk turns an old Android phone into a small Linux computer for learning to code: a keyboard-driven desktop with a real shell, Python, a code editor and lessons. Free and open source.">
+<meta property="og:title" content="OPPC: One Phone Per Child">
+<meta property="og:description" content="Turn an old Android phone into a small Linux computer for learning to code.">
+<meta property="og:image" content="https://rossgoodwin.com/oppc/img/home.png">
+<style>
+@font-face { font-family: "Cousine"; font-weight: 400; src: url(fonts/cousine-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Cousine"; font-weight: 700; src: url(fonts/cousine-latin-700-normal.woff2) format("woff2"); font-display: swap; }
+:root {
+  --bg: #14171c; --panel: #1a1e24; --rule: #2c323c; --text: #d9dce1; --dim: #8a929c;
+  --accent: #e8c46a; --blue: #82b4dc; --green: #91cb8c; --red: #e47d74;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); color: var(--text); font: 16px/1.6 "Cousine", "Courier New", monospace; -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+main { max-width: 76ch; margin: 0 auto; padding: 2.5em 2ch 4em; }
+a { color: var(--blue); }
+a:hover { color: var(--accent); }
+h1 { font-size: 1.6em; line-height: 1.2; margin: 0 0 .2em; color: var(--accent); letter-spacing: .02em; }
+h2 { font-size: 1em; color: var(--accent); margin: 2.6em 0 .8em; }
+h2::before { content: "── "; color: var(--rule); }
+h3 { font-size: 1em; margin: 1.6em 0 .5em; }
+p, li { max-width: 72ch; }
+.lede { color: var(--dim); margin: 0 0 2em; }
+code, kbd { font: inherit; }
+code { color: var(--blue); }
+kbd { color: var(--accent); border: 1px solid var(--rule); border-radius: 3px; padding: 0 .4ch; white-space: nowrap; }
+pre { background: var(--panel); border-left: 2px solid var(--rule); padding: .7em 1.5ch; overflow-x: auto; margin: 0 0 1em; }
+pre code { color: var(--text); }
+ol, ul { padding-left: 3ch; }
+li { margin: .3em 0; }
+li::marker { color: var(--dim); }
+.download {
+  border: 1px solid var(--accent); padding: 1.2em 2ch; margin: 0 0 1.5em; background: var(--panel);
+}
+.download .btn {
+  display: inline-block; background: var(--accent); color: var(--bg); font-weight: 700;
+  padding: .45em 2ch; text-decoration: none; margin: 0 0 .7em;
+}
+.download .btn:hover { background: #f2d58d; color: var(--bg); }
+.download .meta { color: var(--dim); font-size: .9em; }
+.download .sha { color: var(--dim); font-size: .78em; word-break: break-all; margin-top: .6em; }
+.note { border-left: 2px solid var(--accent); padding: .2em 0 .2em 1.5ch; color: var(--text); }
+.note b { color: var(--accent); }
+figure { margin: 0 0 1.5em; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+figcaption { color: var(--dim); font-size: .85em; margin-top: .4em; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1em 2ch; }
+.shots figure { margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 1em; font-size: .95em; }
+th, td { text-align: left; padding: .3em 1.5ch .3em 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { color: var(--dim); font-weight: 400; }
+td:first-child { white-space: nowrap; }
+dt { color: var(--accent); margin-top: 1.2em; }
+dd { margin: .2em 0 0; max-width: 72ch; }
+footer { color: var(--dim); border-top: 1px dashed var(--rule); margin-top: 3em; padding-top: 1em; font-size: .9em; }
+nav.toc { color: var(--dim); font-size: .9em; margin: 0 0 1em; display: flex; flex-wrap: wrap; }
+nav.toc a { margin: 0 2ch .3em 0; white-space: nowrap; }
+@media (max-width: 600px) {
+  html { font-size: 14.5px; }
+  .shots { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>OPPC</h1>
+<p class="lede">One Phone Per Child. A free app that turns an old Android phone into a small Linux computer for learning to code.</p>
+
+<div class="download">
+  <a class="btn" href="oppc-desk.apk" download>Download OPPC Desk 0.1.0</a>
+  <div class="meta">Android app (APK), 10.7 MB. Needs Android 7 or newer on a 64-bit phone (Google Pixel from 2016 on, and most Android phones from the last several years).</div>
+  <div class="sha">SHA-256 d4b9650b02c1d59a7bb754e2bbbd52f9de57b2d1c74cf35da0b1369f32ab1baa</div>
+</div>
+
+<p class="note"><b>First build.</b> Version 0.1.0 has not been tested on real phones yet. Expect rough edges, and please report what you find on <a href="https://github.com/rossgoodwin/oppc/issues">GitHub</a>.</p>
+
+<nav class="toc"><a href="#what">What it is</a><a href="#need">What you need</a><a href="#install">Install</a><a href="#first">First steps</a><a href="#desk-mode">Desk mode</a><a href="#questions">Questions</a><a href="#source">Source</a></nav>
+
+<figure>
+  <img src="img/home.png" alt="The desk's home screen: a dark text-mode screen with a menu that starts with the first lesson, then new program, files, shell, lessons and help." width="1462" height="822">
+  <figcaption>The home screen on a phone held sideways, with a keyboard plugged in.</figcaption>
+</figure>
+
+<h2 id="what">What it is</h2>
+<p>One Laptop Per Child tried to put a computer in every child's hands by building a cheap laptop. Old phones are already everywhere. OPPC tries the same idea with software: plug a keyboard into an old phone, and it works like a computer.</p>
+<p>OPPC Desk is a text-mode desktop. Everything on screen is plain text in one typeface, and every action has a key. It has seven parts:</p>
+<ul>
+  <li><b>Home</b>: what to do next.</li>
+  <li><b>Files</b>: your own folder, with a Trash so deleting is not forever.</li>
+  <li><b>Code</b>: an editor for Python. <kbd>Ctrl+R</kbd> runs your program underneath, where it can ask questions and you can answer.</li>
+  <li><b>Shell</b>: a real Linux command line. Android runs on Linux, and this is that Linux.</li>
+  <li><b>Learn</b>: twelve lessons that start from nothing. They teach coding first, and the shell when a program needs it. Each lesson checks your own program.</li>
+  <li><b>Help</b>: keys, files, the shell, Python, and what errors mean.</li>
+  <li><b>Setup</b>: text size, colors, more than one learner on a phone, and the owner's controls.</li>
+</ul>
+<p>When a Python program goes wrong, Python's own error message stays on screen, and the desk adds a short note underneath: what happened, and what to try.</p>
+<div class="shots">
+  <figure><img src="img/code-run.png" alt="The code editor with a Python program, and the program running in a pane underneath, asking for a name." width="1462" height="822" loading="lazy"><figcaption>Code, running a program.</figcaption></figure>
+  <figure><img src="img/learn.png" alt="The Learn app: a list of twelve lessons on the left, and the first lesson's text on the right." width="1462" height="822" loading="lazy"><figcaption>Learn.</figcaption></figure>
+  <figure><img src="img/shell.png" alt="The shell, showing the ls command listing folders and files." width="1462" height="822" loading="lazy"><figcaption>Shell.</figcaption></figure>
+  <figure><img src="img/files-portrait.png" alt="The Files app on a phone held upright." width="822" height="1462" loading="lazy"><figcaption>Files, with the phone held upright.</figcaption></figure>
+</div>
+
+<h2 id="need">What you need</h2>
+<ul>
+  <li><b>A phone</b> with Android 7 or newer and a 64-bit processor. Old Google Pixels are a good fit. About 50 MB free.</li>
+  <li><b>A keyboard</b>, if you can. Pixels from the first one on have a USB-C port: a small USB-C OTG adapter or hub lets you plug in an ordinary USB keyboard and mouse. A hub with power pass-through lets the phone charge at the same time. Bluetooth keyboards work too.</li>
+  <li>No internet. Nothing in the desk needs it.</li>
+</ul>
+<p>Without a keyboard, the desk still works by touch, and shows a row of keys (Esc, Tab, Ctrl, arrows) above the bottom line.</p>
+
+<h2 id="install">Install</h2>
+<p>This puts the desk on the phone as an ordinary app. Nothing gets erased.</p>
+<ol>
+  <li>On the phone, open this page and tap <b>Download</b>. Or copy <code>oppc-desk.apk</code> to the phone another way.</li>
+  <li>Open the downloaded file. Android asks whether to allow installing apps from your browser or file app: allow it, then tap <b>Install</b>.</li>
+  <li>Open <b>OPPC Desk</b>.</li>
+</ol>
+<p>From a computer with Android's <code>adb</code> tool, you can install it in one step instead:</p>
+<pre><code>adb install oppc-desk.apk</code></pre>
+
+<h2 id="first">First steps</h2>
+<ol>
+  <li>The desk asks for a name. That makes your home folder.</li>
+  <li>Press <kbd>C</kbd> on the home screen (or tap the first line) to start the first lesson.</li>
+  <li>Press <kbd>O</kbd> to open the lesson's program in Code. Change it, then press <kbd>Ctrl+R</kbd> to run it.</li>
+  <li>Back in Learn, press <kbd>K</kbd> to check your work.</li>
+</ol>
+<h3>Keys that work everywhere</h3>
+<table>
+  <tr><th>Key</th><th>Does</th></tr>
+  <tr><td><kbd>F1</kbd> to <kbd>F7</kbd></td><td>Home, Files, Code, Shell, Learn, Help, Setup. <kbd>Alt+1</kbd> to <kbd>Alt+7</kbd> also work.</td></tr>
+  <tr><td><kbd>Ctrl+=</kbd> <kbd>Ctrl+-</kbd></td><td>bigger or smaller text</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>go back, close a box</td></tr>
+</table>
+<p>The bottom line of the screen always lists the keys that work right now. You can tap them too.</p>
+<h3>A few things to type in the Shell</h3>
+<table>
+  <tr><td><code>help</code></td><td>what you can do here</td></tr>
+  <tr><td><code>ls</code></td><td>what is in this folder</td></tr>
+  <tr><td><code>edit game.py</code></td><td>open a file in Code</td></tr>
+  <tr><td><code>run game.py</code></td><td>run a program</td></tr>
+  <tr><td><code>python3</code></td><td>talk to Python directly</td></tr>
+  <tr><td><code>about</code></td><td>what is inside this phone</td></tr>
+</table>
+
+<h2 id="desk-mode">Desk mode: hand the phone over</h2>
+<p>A phone that will be a learner's computer can belong to the desk completely. After a factory reset, the desk becomes the phone's <i>device owner</i>. The phone then starts straight into the desk, and the home and recent-apps buttons stay inside it.</p>
+<p class="note"><b>This erases the phone.</b> Only do it on a phone with nothing on it you want to keep, and never on a phone you use every day.</p>
+<p>You need a computer with Android's <a href="https://developer.android.com/tools/releases/platform-tools">platform-tools</a> (for <code>adb</code>) and a USB cable.</p>
+<ol>
+  <li><b>Back up</b> anything you want from the phone.</li>
+  <li><b>Factory reset</b>: Settings, System, Reset options, Erase all data.</li>
+  <li><b>Set the phone up without an account.</b> Go through the setup screens but skip signing in to Google. Android only allows a device owner on a phone with no accounts.</li>
+  <li><b>Turn on USB debugging</b>: Settings, About phone, tap <i>Build number</i> seven times. Then Settings, System, Developer options, USB debugging.</li>
+  <li><b>Plug the phone into the computer</b> and accept the prompt on the phone.</li>
+  <li><b>Run these two commands:</b>
+<pre><code>adb install oppc-desk.apk
+adb shell dpm set-device-owner org.oppc.desk/.AdminReceiver</code></pre>
+  The project also has a script that does this and checks for accounts first: <a href="https://github.com/rossgoodwin/oppc/blob/main/tools/takeover.sh"><code>tools/takeover.sh</code></a>.</li>
+  <li>Open the desk once. From then on the phone starts into it.</li>
+</ol>
+<h3>Owner controls</h3>
+<p>In the desk, Setup (<kbd>F7</kbd>), then <i>This phone</i>:</p>
+<ul>
+  <li><b>Desk mode</b> on or off. Off lets other apps open, for Wi-Fi settings, say.</li>
+  <li><b>Owner PIN</b> protects these switches. With no PIN, anyone can change them, which suits a phone that belongs to the learner.</li>
+  <li><b>Give the phone back</b> ends desk mode for good. The desk and everyone's files stay, and the phone works like normal Android again.</li>
+</ul>
+
+<h2 id="questions">Questions</h2>
+<dl>
+  <dt>Which phones does it run on?</dt>
+  <dd>Phones with Android 7 or newer and a 64-bit ARM processor. It was built with the first Google Pixel (2016) as the oldest target. Phones with Android 6 or older, and 32-bit-only phones, cannot run this version.</dd>
+
+  <dt>Can I try it on the phone I use every day?</dt>
+  <dd>Yes, with the ordinary install. It stays inside its own app and its own storage. Do not use desk mode on that phone: desk mode needs a factory reset.</dd>
+
+  <dt>Does it need the internet?</dt>
+  <dd>No. Python, the lessons and the help all live inside the app.</dd>
+
+  <dt>Where do the files go?</dt>
+  <dd>Inside the app's private storage, one home folder per learner. Uninstalling the app deletes them, so copy work off the phone first.</dd>
+
+  <dt>Is it real Linux?</dt>
+  <dd>Android is built on the Linux kernel. The Shell is the phone's own Linux shell and command-line tools, with Python 3.13 added. It is a small Linux, not a full distribution: there is no package manager yet.</dd>
+
+  <dt>Why might Android warn me when I install it?</dt>
+  <dd>Apps from outside the Play Store can get a warning or a scan from Google Play Protect, and the desk targets older app rules (the same ones Termux uses) so programs a learner writes can run from their own folders. The whole app is open source, so you can read exactly what it does before you choose to install it.</dd>
+
+  <dt>Can several children share one phone?</dt>
+  <dd>Yes. Each person gets their own home folder and their own lesson progress. Switch person in Setup.</dd>
+
+  <dt>Is it free?</dt>
+  <dd>Yes, and open source under the MIT license. You can read it, change it, translate it and share it.</dd>
+</dl>
+
+<h2 id="source">Source</h2>
+<p>Code, build instructions and setup docs: <a href="https://github.com/rossgoodwin/oppc">github.com/rossgoodwin/oppc</a>. The app is built from plain Android tools without Gradle, with a static Python compiled for phones.</p>
+<p>Includes CPython (PSF license), ncurses, zlib, xterm.js and CodeMirror (MIT), and the Cousine typeface (Apache 2.0).</p>
+
+<footer>OPPC is a project by <a href="https://rossgoodwin.com">Ross Goodwin</a>. MIT license.</footer>
+</main>
+</body>
+</html>
